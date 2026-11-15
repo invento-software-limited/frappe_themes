@@ -880,6 +880,25 @@
 [data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .dock .dock-item:focus-visible {
   outline-color: var(--ts-sidebar-text);
 }
+/* Search and notifications, which a pinned dock takes over from the sidebar: Frappe gives them
+   a fixed dark ink instead of --dock-ink, so they went dark on a themed dock */
+[data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .dock .dock-utilities .dock-item {
+  color: var(--dock-ink);
+}
+[data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .dock .dock-utilities .dock-item:hover {
+  color: var(--dock-ink-hover);
+  background: var(--ts-sidebar-hover);
+}
+[data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .dock .dock-utilities:not(:empty) {
+  border-bottom-color: var(--ts-sidebar-border);
+}
+/* Unread dot on the bell: dark ink on the themed dock, and the shared .notification-count
+   padding stretched it into a bar */
+[data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .dock .dock-item-dot {
+  padding: 0;
+  background: var(--ts-sidebar-text);
+  border-color: var(--ts-sidebar-bg);
+}
 
 /* Solid buttons are Espresso's primary action (page buttons, dialogs, onboarding) */
 [data-theme="light"][data-frappe-themes][data-frappe-themes-ui="espresso"] .es-button[data-variant="solid"]:not([data-theme="red"]):not(:disabled) {
@@ -1175,3 +1194,20 @@
 }
 
 /* Frappe v16.51+ desk (Espresso): end */
+
+/* Company switcher (company_global_filter): start */
+
+/* The app puts a company row in the sidebar with a fixed dark text color (!important), made for
+   Frappe's white sidebar; on a themed sidebar it takes the sidebar's colors instead. */
+[data-theme="light"][data-frappe-themes] .body-sidebar .company-switcher-list .switcher-btn {
+  color: var(--ts-sidebar-text) !important;
+}
+[data-theme="light"][data-frappe-themes] .body-sidebar .company-switcher-list .switcher-btn:hover,
+[data-theme="light"][data-frappe-themes] .body-sidebar .company-switcher-list .switcher-btn:active {
+  background-color: var(--ts-sidebar-hover) !important;
+}
+[data-theme="light"][data-frappe-themes] .body-sidebar .company-switcher-list .switcher-icon {
+  color: var(--ts-sidebar-muted);
+}
+
+/* Company switcher (company_global_filter): end */
